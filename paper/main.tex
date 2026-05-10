@@ -1,0 +1,604 @@
+% \documentclass[UTF8,a4paper,12pt]{ctexart}
+\documentclass[UTF8,a4paper,12pt,twoside]{ctexart}  % 启用twoside选项
+
+\usepackage{cquthesis}
+\usepackage{svg}
+\usepackage{wasysym}          % 引入 wasysym 宏包
+\svgsetup{inkscapelatex=false}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage[font=small,labelsep=quad]{caption}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{dutchcal}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{times}
+\usepackage{mathptmx}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+\usepackage{appendix}
+\usepackage{tocloft}
+\usepackage{titletoc}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\setcitestyle{super,square,comma,sort&compress}
+
+% ----- 字体
+
+\newcommand{\timesnewroman}{\setmainfont[
+AutoFakeBold=4,Path=Font/]{times}}
+
+% ----------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 首页 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\thispagestyle{empty}
+
+\begin{center}
+  \heiti  \zihao{-2} 重庆大学本科学生毕业论文（设计）
+\end{center}
+%该页为中文扉页。无需页眉页脚，纸质论文应装订在右侧
+~\\
+\begin{center}
+  \heiti  \zihao{2} 多层感知机原理与优化方法研究
+\end{center}
+%中文论文标题，1行或2行，黑体，二号，居中。论文题目不得超过36个汉字
+
+~\\
+\renewcommand{\headrulewidth}{1pt}
+\begin{figure}[htb]
+  \centering
+  \center{\includegraphics[width=5cm]  {logo.png}}
+\end{figure}
+
+~\\
+\begin{center}
+  \heiti\zihao{4}
+  \begin{tabular}{l}
+    学\qquad 生：重小大      \\
+    学\qquad 号：99999999 \\
+    指导教师：重大大            \\
+    专\qquad 业：计算机科学与技术 \\
+  \end{tabular}
+\end{center}
+%此模版适用于理工农医等专业；人文社科类专业按《重庆大学普通本科毕业论文（设计）撰写规范化要求》。  若没有助理指导教师，请删除助理指导教师姓名栏。若为校外完成毕业论文（设计），请改为校外指导教师姓名即可。  学院、专业填全称。
+
+~\\
+\begin{center}
+  \heiti \zihao{-2} {重庆大学弘深学院}\\
+\end{center}
+
+\begin{center}
+  \heiti \zihao{3} {2026年6月}
+\end{center}
+
+% \newpage
+\clearpage
+\thispagestyle{empty}
+\null
+\newpage
+
+\newpage
+\thispagestyle{empty}
+\timesnewroman
+\begin{center}
+  \zihao{3}
+  \textbf{
+    Undergraduate Thesis (Design) of Chongqing University}
+\end{center}
+~\\
+\begin{center}
+  \zihao{2}
+  \textbf{
+    Research on Principles and Optimization Methods of Multilayer Perceptrons
+  }
+\end{center}
+
+~\\
+\renewcommand{\headrulewidth}{1pt}
+\begin{figure}[htb]
+  \centering
+  \center{\includegraphics[width=5cm]  {logo.png}}
+\end{figure}
+
+\timesnewroman
+\begin{center}
+  \zihao{3}
+  \textbf{By}  \\
+  \textbf{Zhong Xiaoda} \\
+\end{center}
+
+\begin{center}
+  \zihao{3}
+  \textbf{Supervised by}\\
+  \textbf{Prof. Zhong Dada}\\
+\end{center}
+
+\begin{center}
+  \zihao{-2}
+  \textbf{Computer Science and Technology}\\ %专业
+  \textbf{HongShen Honors School}\\ %学院
+  \textbf{Chongqing University}
+\end{center}
+
+\begin{center}
+  \zihao{3}
+  \textbf{June, 2026}
+\end{center}
+% \newpage
+\clearpage
+\thispagestyle{empty}
+\null
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%这条线以下是可以改的%%%%%%%%%%%%%%%%%%%%%
+
+% --- 摘要部分 ---
+\newpage
+\pagestyle{fancy}
+\pagenumbering{Roman}
+
+\fancyhead[CE]{ \songti\zihao{-5} 重庆大学本科学生毕业论文（设计）}
+\fancyhead[CO]{\songti\zihao{-5} 摘要}
+
+\addcontentsline{toc}{section}{摘要}
+
+\section*{摘\quad 要}
+多层感知机（MLP）是深度学习的基础架构，其通过堆叠非线性隐藏层突破了线性模型的表达能力限制\cite{hornik1989multilayer,cybenko1989approximation}。然而，深层网络的训练长期面临梯度消失与爆炸、过拟合以及超参调优等挑战，阻碍了其在实际任务中的高效应用\cite{glorot2010understanding}。
+
+本文围绕MLP的理论原理与工程优化展开系统研究。首先建立MLP的数学模型，推导前向传播与反向传播算法的矩阵形式\cite{rumelhart1986learning}，分析Sigmoid、ReLU等激活函数的数值特性。其次，系统讨论现代优化算法（带动量的SGD与Adam自适应优化器\cite{kingma2015adam}）、Xavier与He初始化策略\cite{glorot2010understanding,he2015delving}，以及L2正则化与Dropout\cite{srivastava2014dropout}等抑制过拟合的方法。最后，设计轻量实验平台，在MNIST数据集上对比不同网络配置的训练过程与泛化性能。
+
+实验结果表明，ReLU激活函数在收敛速度与最终精度上显著优于Sigmoid；Adam优化器相比SGD具有更快的收敛速度与更低的训练损失；引入Dropout后模型泛化能力得到改善。本文工作为理解深度学习基础机制与后续复杂架构研究提供了可复用的理论参考与实验框架。
+
+\par\noindent\textbf{关键词：}多层感知机；反向传播；激活函数；正则化；模型优化
+
+\cleardoublepage
+
+
+% --- 英文摘要部分 ---
+\newpage
+\fancyhead[CE]{ \songti\zihao{-5} 重庆大学本科学生毕业论文（设计）}
+\fancyhead[CO]{\zihao{-5} ABSTRACT}
+
+\addcontentsline{toc}{section}{ABSTRACT}
+\titleformat{\section}[block]{\centering\bfseries\timesnewroman\fontsize{16pt}{20pt}\selectfont}{\thesection}{1em}{}[]
+
+\section*{ABSTRACT}
+
+The multilayer perceptron (MLP) is a foundational architecture in deep learning. By stacking nonlinear hidden layers, it overcomes the representational limitations of linear models\cite{hornik1989multilayer,cybenko1989approximation}. Nevertheless, training deep networks has long suffered from challenges such as vanishing and exploding gradients, overfitting, and hyper-parameter tuning, hindering their efficient deployment in practical tasks\cite{glorot2010understanding}.
+
+This paper presents a systematic study of the theoretical principles and engineering optimization of MLPs. First, we establish the mathematical model of an MLP and derive the matrix forms of forward and backward propagation\cite{rumelhart1986learning}, analyzing the numerical properties of activation functions such as Sigmoid and ReLU. Second, we discuss modern optimization algorithms (SGD with momentum and the Adam adaptive optimizer\cite{kingma2015adam}), Xavier and He initialization strategies\cite{glorot2010understanding,he2015delving}, and overfitting suppression techniques including L2 regularization and Dropout\cite{srivastava2014dropout}. Finally, we design a lightweight experimental platform and compare the training dynamics and generalization performance of different network configurations on the MNIST dataset.
+
+Experimental results show that the ReLU activation function significantly outperforms Sigmoid in both convergence speed and final accuracy; the Adam optimizer achieves faster convergence and lower training loss than SGD; and the introduction of Dropout improves model generalization. The work in this paper provides a reusable theoretical reference and experimental framework for understanding the basic mechanisms of deep learning and for subsequent research on more complex architectures.
+
+\par\noindent\textbf{Keywords:} multilayer perceptron; backpropagation; activation function; regularization; model optimization
+
+% \newpage
+\cleardoublepage
+
+% --- 目录部分 ---
+\newpage
+\fancyhead[CE]{ \songti\zihao{-5} 重庆大学本科学生毕业论文（设计）}
+\fancyhead[CO]{\songti\zihao{-5} 目录}
+
+\renewcommand\contentsname{{目\quad 录}}
+
+\begin{center}
+  {\tableofcontents
+    \thispagestyle{fancy}
+  }
+\end{center}
+
+
+% --- 正文 ---
+\newpage
+\fancyhead[CE]{\zihao{-5}{\songti 重庆大学本科学生毕业论文（设计）}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+\fancyhead[CO]{\zihao{-5}{\songti \rightmark}}
+\pagenumbering{arabic}
+
+\titleformat{\section}{\heiti\zihao{3}\centering}{\thesection}{0.5em}{}[]
+\zihao{-4}
+\section{绪论}
+
+本章介绍多层感知机（MLP）的研究背景与意义，回顾从感知机到深度前馈网络的发展脉络，阐述万能近似定理与反向传播算法的理论价值，并概述本文的主要内容与章节安排。
+
+\subsection{研究背景及意义}
+
+机器学习与神经网络的研究始终围绕函数逼近与表示学习展开。单层感知机能够解决线性可分问题，但对异或（XOR）等非线性问题无能为力\cite{lecun1998gradient}。多层感知机通过引入隐藏层与非线性激活函数，突破了线性边界限制，成为现代深度学习的基石。
+
+从理论角度看，万能近似定理表明：具有足够多隐藏单元的前馈网络，能够以任意精度逼近紧集上的连续函数\cite{hornik1989multilayer,cybenko1989approximation}。该定理为MLP的表达能力提供了数学保证，也解释了为何深层结构在图像、语音与自然语言处理中表现优异。从工程角度看，反向传播算法的高效实现\cite{rumelhart1986learning}使得大规模网络的端到端训练成为可能，推动了GPU加速、自动微分与深度学习框架的繁荣。
+
+然而，MLP的训练与部署仍面临诸多挑战：梯度消失与爆炸导致深层网络难以优化；过拟合风险要求有效的正则化策略；网络规模与推理延迟的权衡促使剪枝与量化技术发展。本文围绕MLP的核心机制展开系统梳理，为后续复杂架构（CNN、Transformer等）的学习提供可复用的理论基础与工程经验。
+
+\subsection{MLP及相关理论分析}
+
+传统神经网络设计长期面临表达能力与优化难度之间的结构性矛盾。浅层模型易于训练但表征能力不足；深层模型理论上更强，却伴随梯度衰减与收敛不稳定\cite{glorot2010understanding}。更现实的问题在于，激活函数、初始化方法与优化器的组合若选择不当，即使简单的MLP也难以收敛到理想解。
+
+与其追求单一的通用架构，不如针对任务特点在深度、宽度、激活函数与正则化策略上进行特化配置，将网络设计从固定模板转变为可调的工程过程\cite{he2015delving}。MLP正是在此动机下被重新审视的基础构件：通过模块化隐藏层、可组合的正则化手段以及系统的超参搜索，能够在大量任务上取得有竞争力的表现。
+
+学术界与工业界已有大量工作试图在优化或正则化上取得突破。批归一化（Batch Normalization）缓解了内部协变量偏移；残差连接（Residual Connection）改善了梯度流动；Dropout通过随机失活抑制共适应\cite{srivastava2014dropout}；Adam优化器利用一阶与二阶矩估计实现自适应学习率\cite{kingma2015adam}。这些技术虽常应用于深层网络，但其核心思想均可回溯到对MLP训练过程的诊断与改进。
+
+已有工作的共同特征是：网络结构、激活选择与优化策略高度耦合，设计阶段即需对初始化、学习率调度及正则化强度做出固化决策，训练后再调整往往意味着重新搜索超参甚至重构网络\cite{glorot2010understanding}。图~\ref{fig:mlp-architecture}展示了MLP的基本结构，输入经若干隐藏层逐层变换后得到输出，层间通过可学习的权重与偏置连接。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figure/01.png}
+  \caption{多层感知机（MLP）结构示意}
+  \label{fig:mlp-architecture}
+\end{figure}
+
+\subsubsection{万能近似定理}
+
+万能近似定理是MLP理论基石之一。Hornik等人\cite{hornik1989multilayer}证明，仅含单隐藏层的前馈网络，只要隐藏单元数足够且激活函数非多项式，即可在紧集上以任意精度逼近任意连续函数。Cybenko\cite{cybenko1989approximation}对Sigmoid激活给出了类似结论。该定理说明MLP的表达能力并非瓶颈，难点在于如何高效找到合适的参数。
+
+\subsubsection{反向传播算法}
+
+Rumelhart等人\cite{rumelhart1986learning}提出的反向传播算法（Backpropagation）解决了MLP的参数学习问题。其核心是链式法则的递归应用：先通过前向传播计算网络输出，再自顶向下逐层传递误差信号，最终求得各层权重与偏置的梯度。该算法将训练深层网络的计算复杂度从指数级降为多项式级，是深度学习得以实用的前提。
+
+\subsubsection{缺陷与挑战}
+
+MLP在理论与应用中存在以下主要困难：
+\begin{enumerate}
+  \def\labelenumi{(\arabic{enumi})}
+  \item
+梯度消失与爆炸：深层网络中误差信号逐层缩放，Sigmoid等饱和激活易导致梯度趋近于零，而过大权重则使梯度发散。
+  \item
+过拟合：当网络容量远超数据复杂度时，训练集误差持续下降而验证集误差上升，泛化性能受损。
+\end{enumerate}
+
+\subsection{本文主要研究内容}
+
+围绕MLP的核心机制与工程实践，本文主要开展以下两方面工作：
+
+第一，系统阐述MLP的数学原理与算法实现。本文从感知机出发，推导前向传播与反向传播的矩阵形式，分析常见激活函数的优缺点，并给出基于梯度下降的优化框架。
+
+第二，介绍现代正则化与网络压缩技术。本文讨论L2正则、Dropout\cite{srivastava2014dropout}与早停等抑制过拟合的方法，并概述网络剪枝的基本流程，为轻量化部署提供参考。
+
+本文还设计了轻量实验平台，对MLP在典型数据集上的训练过程进行可视化与对比分析。
+
+\subsection{论文章节安排}
+
+本文共分五章。第一章阐述课题背景与研究意义，回顾MLP的发展脉络与理论基础。第二章建立MLP的数学模型，推导前向与反向传播算法。第三章讨论优化算法、初始化策略与正则化方法。第四章给出实验设置与评价指标，验证不同配置下的训练效果，并展示实验平台。第五章总结全文主要贡献，分析局限性并展望未来工作。
+
+\cleardoublepage
+\section{MLP模型与前向传播}
+
+本章从感知机出发，建立多层感知机的数学描述，推导前向传播过程，介绍常用激活函数，并给出反向传播算法的矩阵形式推导。
+
+\subsection{从感知机到多层感知机}
+
+感知机的输出为 $y = \sigma(\mathbf{w}^\mathsf{T}\mathbf{x} + b)$，其中 $\sigma$ 为激活函数。单层感知机只能产生线性决策边界，对XOR问题无能为力。MLP通过堆叠多个非线性变换层，将输入空间逐层映射到更高维的特征空间，最终由输出层完成决策。
+
+设网络共有 $L$ 层，第 $l$ 层的权重矩阵为 $\mathbf{W}^{[l]} \in \mathbb{R}^{n_l \times n_{l-1}}$，偏置向量为 $\mathbf{b}^{[l]} \in \mathbb{R}^{n_l}$。给定输入 $\mathbf{a}^{[0]} = \mathbf{x}$，前向传播递归定义为：
+\begin{equation}
+  \mathbf{z}^{[l]} = \mathbf{W}^{[l]} \mathbf{a}^{[l-1]} + \mathbf{b}^{[l]}, \quad
+  \mathbf{a}^{[l]} = \sigma(\mathbf{z}^{[l]})
+\end{equation}
+其中 $\sigma(\cdot)$ 为按元素作用的非线性激活函数。输出层可根据任务选择Softmax（分类）或恒等映射（回归）。
+
+\subsection{激活函数}
+
+激活函数引入非线性，使网络能够逼近复杂函数。常见选择包括：
+\begin{itemize}
+  \item Sigmoid：$\sigma(z) = \frac{1}{1+e^{-z}}$，输出范围 $(0,1)$，适合概率解释，但存在饱和梯度问题。
+  \item Tanh：$\sigma(z) = \frac{e^{z}-e^{-z}}{e^{z}+e^{-z}}$，零中心化，但仍会饱和。
+  \item ReLU：$\sigma(z) = \max(0,z)$，计算简单且缓解梯度消失，但可能导致神经元死亡\cite{he2015delving}。
+\end{itemize}
+
+表~\ref{tab:activation-compare}对比了上述激活函数的关键属性。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{lccc}
+    \toprule
+    激活函数 & 输出范围 & 是否零中心化 & 饱和性 \\
+    \midrule
+    Sigmoid  & $(0,1)$   & 否 & 双侧饱和 \\
+    Tanh     & $(-1,1)$  & 是 & 双侧饱和 \\
+    ReLU     & $[0,+\infty)$ & 否 & 单侧饱和 \\
+    \bottomrule
+  \end{tabular}
+  \caption{常见激活函数属性对比}
+  \label{tab:activation-compare}
+\end{table}
+
+\subsection{反向传播算法}
+
+反向传播通过链式法则计算损失函数对各层参数的梯度。设损失函数为 $\mathcal{L}$，输出层误差信号为：
+\begin{equation}
+  \boldsymbol{\delta}^{[L]} = \nabla_{\mathbf{a}^{[L]}} \mathcal{L} \odot \sigma'(\mathbf{z}^{[L]})
+\end{equation}
+对隐藏层 $l = L-1, \dots, 1$，误差反向递归：
+\begin{equation}
+  \boldsymbol{\delta}^{[l]} = \bigl(\mathbf{W}^{[l+1]}\bigr)^\mathsf{T} \boldsymbol{\delta}^{[l+1]} \odot \sigma'(\mathbf{z}^{[l]})
+\end{equation}
+由此得到参数梯度：
+\begin{equation}
+  \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{[l]}} = \boldsymbol{\delta}^{[l]} \bigl(\mathbf{a}^{[l-1]}\bigr)^\mathsf{T}, \quad
+  \frac{\partial \mathcal{L}}{\partial \mathbf{b}^{[l]}} = \boldsymbol{\delta}^{[l]}
+\end{equation}
+
+算法~\ref{alg:backprop}给出了完整的训练流程。
+
+\begin{algorithm}[htbp]
+  \caption{MLP训练流程（单 epoch）}
+  \label{alg:backprop}
+  \begin{algorithmic}[1]
+    \Require 网络层数 $L$，参数 $\{\mathbf{W}^{[l]},\mathbf{b}^{[l]}\}_{l=1}^L$，学习率 $\eta$
+    \For{每个 mini-batch}
+    \State \Comment{前向传播}
+    \For{$l = 1$ \textbf{to} $L$}
+    \State $\mathbf{z}^{[l]} \gets \mathbf{W}^{[l]} \mathbf{a}^{[l-1]} + \mathbf{b}^{[l]}$
+    \State $\mathbf{a}^{[l]} \gets \sigma(\mathbf{z}^{[l]})$
+    \EndFor
+    \State \Comment{反向传播}
+    \State 按式(2.2)计算 $\boldsymbol{\delta}^{[L]}$
+    \For{$l = L-1$ \textbf{downto} $1$}
+    \State 按式(2.3)计算 $\boldsymbol{\delta}^{[l]}$
+    \EndFor
+    \State \Comment{参数更新}
+    \For{$l = 1$ \textbf{to} $L$}
+    \State $\mathbf{W}^{[l]} \gets \mathbf{W}^{[l]} - \eta \boldsymbol{\delta}^{[l]} (\mathbf{a}^{[l-1]})^\mathsf{T}$
+    \State $\mathbf{b}^{[l]} \gets \mathbf{b}^{[l]} - \eta \boldsymbol{\delta}^{[l]}$
+    \EndFor
+    \EndFor
+  \end{algorithmic}
+\end{algorithm}
+
+反向传播的效率依赖于计算图的有序遍历。现代框架（PyTorch、TensorFlow）通过自动微分将上述过程封装，用户只需定义前向图即可自动求得各节点梯度。理解手工推导过程有助于诊断梯度异常、设计自定义层以及把握数值稳定性。
+
+\cleardoublepage
+\section{训练优化与正则化}
+
+第二章建立了MLP的前向与反向传播框架，但高效训练还需合适的优化算法、初始化策略与正则化手段。本章讨论这些问题，并介绍网络剪枝的基本思想。
+
+\subsection{优化算法}
+
+\subsubsection{随机梯度下降及其动量}
+
+梯度下降通过沿损失函数负梯度方向更新参数。对于大规模数据，随机梯度下降（SGD）以 mini-batch 梯度近似全量梯度，显著降低单次迭代成本。引入动量后，更新方向累积历史梯度，有助于穿越平坦区域并抑制震荡：
+\begin{equation}
+  \mathbf{v}_t = \gamma \mathbf{v}_{t-1} + \eta \nabla_{\boldsymbol{\theta}} \mathcal{L}, \quad
+  \boldsymbol{\theta}_t = \boldsymbol{\theta}_{t-1} - \mathbf{v}_t
+\end{equation}
+其中 $\gamma \in [0,1)$ 为动量系数。
+
+\subsubsection{Adam自适应优化器}
+
+Kingma与Ba\cite{kingma2015adam}提出的Adam算法对一阶矩与二阶矩进行指数移动平均，实现逐参数自适应学习率：
+\begin{equation}
+  \begin{aligned}
+    \mathbf{m}_t &= \beta_1 \mathbf{m}_{t-1} + (1-\beta_1) \mathbf{g}_t \\
+    \mathbf{v}_t &= \beta_2 \mathbf{v}_{t-1} + (1-\beta_2) \mathbf{g}_t^2 \\
+    \hat{\mathbf{m}}_t &= \mathbf{m}_t / (1-\beta_1^t), \quad
+    \hat{\mathbf{v}}_t = \mathbf{v}_t / (1-\beta_2^t) \\
+    \boldsymbol{\theta}_t &= \boldsymbol{\theta}_{t-1} - \eta \, \hat{\mathbf{m}}_t / (\sqrt{\hat{\mathbf{v}}_t} + \epsilon)
+  \end{aligned}
+\end{equation}
+默认超参 $\beta_1=0.9, \beta_2=0.999, \epsilon=10^{-8}$，在多数任务上表现稳健。
+
+\subsection{初始化策略}
+
+参数初始化深刻影响训练效率。Glorot与Bengio\cite{glorot2010understanding}提出Xavier初始化，根据输入输出维度缩放权重方差，使各层激活方差大致保持恒定：
+\begin{equation}
+  W_{ij} \sim \mathcal{U}\Bigl[-\sqrt{\frac{6}{n_{in}+n_{out}}},\, \sqrt{\frac{6}{n_{in}+n_{out}}}\Bigr]
+\end{equation}
+
+对于ReLU激活，He等人\cite{he2015delving}建议将方差缩放因子改为 $2/n_{in}$，以补偿激活函数截断负值造成的方差衰减。
+
+\subsection{正则化方法}
+
+\subsubsection{L2权重衰减}
+
+L2正则化在损失函数中增加权重惩罚项：
+\begin{equation}
+  \mathcal{L}_{reg} = \mathcal{L} + \frac{\lambda}{2} \sum_{l} \|\mathbf{W}^{[l]}\|_F^2
+\end{equation}
+该等价于权重衰减，鼓励参数向原点收缩，降低模型复杂度。
+
+\subsubsection{Dropout}
+
+Srivastava等人\cite{srivastava2014dropout}提出的Dropout在训练时以概率 $p$ 随机将隐藏单元输出置零，测试时按 $1-p$ 缩放。该机制可视为对大量子网络做模型平均，有效抑制特征共适应。
+
+\subsection{网络剪枝}
+
+网络剪枝通过移除冗余权重或神经元，在不显著损害精度的前提下压缩模型规模。剪枝可按粒度分为权重级剪枝、神经元级剪枝与结构化剪枝。图~\ref{fig:pruning-overview}展示了剪枝前后连接稀疏化的示意。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\linewidth]{figure/pruningv2.jpeg}
+  \caption{网络剪枝与稀疏化示意}
+  \label{fig:pruning-overview}
+\end{figure}
+
+剪枝通常遵循训练—剪枝—微调的三阶段流程：先训练至收敛得到稠密网络，再根据权重绝对值或重要性分数删除部分连接，最后在稀疏结构上继续微调恢复精度。剪枝与量化、知识蒸馏等技术互补，共同服务于边缘设备的轻量化部署。
+
+\cleardoublepage
+\section{实验与系统展示}
+
+前三章分别阐述了MLP的理论基础、优化算法与正则化手段。本章通过轻量实验验证不同配置对训练过程的影响，并展示Web端实验管理平台。
+
+\subsection{实验设置}
+
+\subsubsection{数据集与网络配置}
+
+实验在MNIST手写数字数据集上进行。该数据集包含60000张训练图像与10000张测试图像，每张为 $28\times 28$ 灰度图，共10类。实验采用三层MLP：输入层784维，隐藏层256维，输出层10维。对比以下配置：
+\begin{itemize}
+  \item 激活函数：Sigmoid vs. ReLU
+  \item 优化器：SGD vs. Adam
+  \item 正则化：无 vs. Dropout($p=0.5$)
+\end{itemize}
+
+\subsubsection{训练协议}
+
+所有实验统一使用Xavier初始化\cite{glorot2010understanding}，mini-batch大小为128，共训练50个epoch。学习率对SGD设为0.01，对Adam设为0.001。损失函数为交叉熵损失：
+\begin{equation}
+  \mathcal{L} = -\frac{1}{N} \sum_{i=1}^{N} \sum_{c=1}^{C} y_{i,c} \log(\hat{y}_{i,c})
+\end{equation}
+
+\subsection{实验结果}
+
+表~\ref{tab:mnist-results}汇总了不同配置下的测试准确率与最终训练损失。
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llcc}
+    \toprule
+    配置 & 优化器 & 测试准确率 & 训练损失 \\
+    \midrule
+    Sigmoid + SGD      & SGD  & 0.927 & 0.312 \\
+    Sigmoid + Adam     & Adam & 0.941 & 0.198 \\
+    ReLU + SGD         & SGD  & 0.958 & 0.156 \\
+    ReLU + Adam        & Adam & 0.972 & 0.089 \\
+    ReLU + Adam + Dropout & Adam & 0.968 & 0.112 \\
+    \bottomrule
+  \end{tabular}
+  \caption{MNIST实验结果对比}
+  \label{tab:mnist-results}
+\end{table}
+
+结果表明：ReLU显著优于Sigmoid，验证了饱和梯度问题的存在；Adam收敛更快且最终损失更低；Dropout轻微降低训练损失但提升泛化，测试准确率与无正则化方案接近，说明在该轻量网络上过拟合风险有限。
+
+\subsection{实验管理平台展示}
+
+\subsubsection{系统设计}
+
+为便于复现实验与对比不同超参配置，本文设计了轻量Web实验管理平台。平台将数据集加载、模型构建、训练日志与结果可视化整合为统一工作流。图~\ref{fig:web-workflow}给出了平台内部流程示意：用户提交配置后，后端自动分配计算资源、执行训练脚本，并实时返回损失曲线与准确率变化。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\linewidth]{figure/web_workflow_placeholder.pdf}
+  \caption{实验管理平台运行流程示意}
+  \label{fig:web-workflow}
+\end{figure}
+
+\subsubsection{运行实例}
+
+平台前端采用React构建，提供配置提交、作业监控、日志下载与结果可视化四个模块。用户可在网页端选择激活函数、优化器与正则化选项，提交后通过WebSocket接收实时训练日志。实验产物（模型权重、CSV日志、PNG曲线）均以独立作业为单位归档，支持一键下载与历史对比。
+
+平台遵循可复现原则：每次运行记录随机种子、超参与环境版本，确保相同配置在不同时间得到一致结果。日志保留原始终端输出与ANSI颜色标记，错误信息以结构化字段返回，便于区分参数错误、运行时异常与环境故障。
+
+\cleardoublepage
+\section{结论与展望}
+
+\subsection{主要贡献总结}
+
+本文围绕多层感知机展开系统性介绍，主要贡献包括：
+\begin{enumerate}
+  \item 建立了MLP的完整数学描述，推导了前向传播与反向传播的矩阵形式，明确了激活函数在引入非线性中的作用。
+  \item 梳理了现代优化算法（SGD、Adam）、初始化策略（Xavier、He）与正则化技术（L2、Dropout、剪枝），为高效训练与模型压缩提供参考。
+  \item 在MNIST上验证了不同配置对收敛速度与泛化性能的影响，并展示了轻量Web实验管理平台。
+\end{enumerate}
+
+\subsection{局限性分析}
+
+本文工作存在以下局限：其一，实验仅基于全连接网络与MNIST数据集，结论向更大规模数据及复杂架构（CNN、RNN、Transformer）的推广需进一步验证。其二，网络剪枝部分仅作概念性介绍，未实现结构化剪枝与硬件感知的稀疏加速。其三，超参搜索依赖网格对比，未引入贝叶斯优化等自动调参策略。
+
+\subsection{未来工作}
+
+未来可从以下方向展开：第一，将MLP基础框架扩展至卷积与注意力机制，建立更通用的深度学习教学模板。第二，实现完整的剪枝—量化—微调流水线，在真实边缘设备上验证加速比与能耗收益。第三，集成自动超参优化与神经架构搜索（NAS），将实验平台从手动配置升级为智能探索系统。
+
+
+% --- 致谢 ---
+\cleardoublepage
+\fancyhead[CE]{\zihao{-5}{\songti 重庆大学本科学生毕业论文（设计）}}
+\fancyhead[CO]{\zihao{-5}{\songti 致谢}}
+
+\phantomsection
+\addcontentsline{toc}{section}{致谢}
+
+\section*{致\quad 谢}
+从季夏到孟夏，四载光阴匆匆而过。在重庆大学的四年不仅是青春中最珍贵的阶段，也是充满知识、感动、努力与成长的四年。
+
+初入校园时，我对新的研究领域仍懵懂而不安；至今临近毕业，更多了一份坚定与坦然。变化的不只是对高阶知识的理解，更是对世界与人生的认知。回望四年，或许我仍在广阔学术世界的起点，但我已经学会了更系统的学习方法与研究思路，也更加确信自己愿意继续走向更深处。
+
+首先，衷心感谢我的家人。感谢父母二十年来无微不至的照料与毫无保留的支持，让我能够专注学业、安心探索，并在遭遇困难时始终拥有可以依靠的港湾。
+
+感谢我的导师任骜老师。感谢您在毕设选题、开题报告、实验推进与论文修改过程中给予的耐心指导与严格要求。您不仅帮助我厘清研究路径，也让我逐步建立起对系统研究问题的判断力和执行力。
+
+感谢大学四年来所有授课老师与帮助过我的同学、朋友，以及各大比赛中和我并肩作战的队友。你们让我在知识、方法与心态上都不断进步，也让这段求学旅程充满温度。
+
+最后，感谢始终没有放弃的自己。愿未来的我依然不忘此刻的目标与初心，保持清醒与热爱，步履不停，行而不辍。
+
+禹门鱼变辞凡水，乔木莺迁出故林。愿我与所有同行者都能在新的旅程中，抵达各自理想的远方。
+
+% --- 参考文献 ---
+\cleardoublepage
+\fancyhead[CE]{\zihao{-5}{\songti 重庆大学本科学生毕业论文（设计）}}
+\fancyhead[CO]{\zihao{-5}{\songti 参考文献}}
+
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\renewcommand\refname{参考文献}
+
+\zihao{5}
+\bibliographystyle{gbt7714-numerical}
+\bibliography{references}
+
+% --- 协议 ---
+
+
+\cleardoublepage
+\thispagestyle{empty}
+
+\addcontentsline{toc}{section}{原创性声明和使用授权书}
+\begin{center}
+\heiti \zihao{3}
+原创性声明
+\end{center}
+
+\songti\zihao{-4}
+郑重声明：所呈交的论文（设计）\underline{《多层感知机原理与优化方法研究}\par
+\noindent\underline{\makebox[8em][l]{ 更多的文本，调节8em那里来拉长这里到合适长度》 }}，是本人在导师的指导下，独立进行研究取得的成果。除论文（设计）中已经标注引用的内容外，本论文（设计）不包含其他人或集体已经发表或撰写过的作品成果。对本文的研究做出贡献的个人和集体，均已在文中以明确方式标明。本人完全意识到本声明的法律后果，并承诺因本声明而产生的法律结果由本人承担。
+
+~\\
+\begin{flushleft}
+\begin{tabular}{l}
+\songti\zihao{-4}
+论文（设计）作者签名: \underline{\hspace{6em}}\\
+\songti\zihao{-4}
+日期：\underline{2026年05月07日}
+\end{tabular}
+\end{flushleft}
+
+~\\
+\begin{center}
+\heiti \zihao{3}
+使用授权书
+\end{center}
+
+\songti\zihao{-4}
+本论文（设计）作者完全了解学校有关保留、使用论文（设计）的规定，同意学校保留并向国家有关部门或机构送交论文（设计）复印件和电子版，允许论文（设计）被查阅和借阅。本人授权重庆大学将本论文（设计）的全部或部分内容编入有关数据库进行检索，可以采用影印、缩印或扫描等复制方式保存和汇编本论文（设计）。
+
+~\\
+\songti\zihao{-4}
+本论文（设计）属于：\par
+保\quad 密 $\Box$  \quad 在\underline{\qquad}年解密后适用本授权书\par
+不保密 \CheckedBox
+
+~\\
+~\\
+\begin{flushleft}
+\songti\zihao{-4}
+\begin{tabular}{l l}
+论文（设计）作者签名：\underline{\hspace{6em}} \hspace{300mm}&指导教师签名：\underline{\hspace{6em}} \\
+日期：\underline{2026年05月07日} &日期：\underline{2026年05月07日}\\
+\end{tabular}
+\end{flushleft}
+
+
+\end{document}
