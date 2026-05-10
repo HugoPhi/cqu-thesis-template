@@ -17,7 +17,7 @@
 
 ```bash
 # 1. 克隆仓库（注意 --recurse-submodules）
-git clone --recurse-submodules <repo-url> mythesis
+git clone --recurse-submodules https://github.com/HugoPhi/cqu-thesis-template mythesis
 cd mythesis
 
 # 2. 安装 Python 依赖
