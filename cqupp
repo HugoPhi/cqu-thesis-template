@@ -2,7 +2,6 @@
 """cqupp — 重庆大学本科毕业论文项目脚手架"""
 
 import os
-import subprocess
 import sys
 
 import click
@@ -12,86 +11,21 @@ from rich.text import Text
 
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 PAPER_DIR = os.path.join(REPO_ROOT, "paper")
-AIGCPASS_DIR = os.path.join(REPO_ROOT, "aigcpass")
 
 console = Console()
 
 
 def _check_dirs():
-    """验证 paper/ 和 aigcpass/ 存在。"""
+    """验证 paper/ 存在。"""
     if not os.path.isdir(PAPER_DIR):
         console.print("[red]错误:[/] 未找到 paper/ 目录")
-        sys.exit(1)
-    if not os.path.isdir(AIGCPASS_DIR):
-        console.print("[red]错误:[/] 未找到 aigcpass/ 目录")
         sys.exit(1)
 
 
 @click.group()
 def cli():
-    """重庆大学本科毕业论文 LaTeX 脚手架 — 管理论文与 AIGC 降重工作流"""
+    """重庆大学本科毕业论文 LaTeX 脚手架 — 管理论文外部资源"""
     pass
-
-
-@cli.command()
-@click.option("--jobid", "-j", required=True, help="aigcpass job 名称（如 mythesis）")
-def init(jobid):
-    """初始化 aigcpass job，并将 main.tex 链接到 paper/ 目录。
-
-    用户直接在 paper/ 中撰写论文，aigcpass 通过此链接操作同一份 main.tex。
-    """
-    _check_dirs()
-
-    job_dir = os.path.join(AIGCPASS_DIR, "jobs", jobid)
-    aigcpass_py = os.path.join(AIGCPASS_DIR, "aigcpass.py")
-
-    if os.path.exists(job_dir):
-        console.print(f"[yellow]注意:[/] job [bold]{jobid}[/] 已存在，跳过创建目录")
-    else:
-        # 调用 aigcpass init
-        try:
-            subprocess.run(
-                [sys.executable, aigcpass_py, "init", "--jobid", jobid],
-                cwd=REPO_ROOT,
-                check=True,
-                capture_output=True,
-                text=True,
-            )
-        except subprocess.CalledProcessError as e:
-            console.print("[red]aigcpass init 失败:[/]")
-            console.print(e.stderr)
-            sys.exit(1)
-
-    # 将 job 的 main.tex 替换为指向 paper/main.tex 的软链接
-    job_tex = os.path.join(job_dir, "main.tex")
-    paper_tex = os.path.join(PAPER_DIR, "main.tex")
-
-    if os.path.lexists(job_tex):
-        os.remove(job_tex)
-    rel = os.path.relpath(paper_tex, os.path.dirname(job_tex))
-    os.symlink(rel, job_tex)
-
-    # 检查 paper/main.tex 是否存在
-    if not os.path.isfile(paper_tex):
-        console.print("[yellow]提醒:[/] paper/main.tex 尚不存在，请先创建论文主文件")
-
-    panel = Panel(
-        Text.from_markup(
-            f"[bold]job-id:[/] {jobid}\n"
-            f"[bold]论文源文件:[/] paper/main.tex\n"
-            f"[bold]job 目录:[/] aigcpass/jobs/{jobid}/\n"
-            f"[bold]链接:[/] aigcpass/jobs/{jobid}/main.tex → {rel}\n"
-            f"\n"
-            f"[dim]1. 将 AIGC 检测报告 HTML 放入 aigcpass/jobs/{jobid}/report/\n"
-            f"2. python3 aigcpass/aigcpass.py stage1 --jobid {jobid}\n"
-            f"3. 降重后将结果保存为 AIGC片段优化.txt，放入 report/\n"
-            f"4. python3 aigcpass/aigcpass.py stage2 --jobid {jobid}\n"
-            f"5. python3 aigcpass/aigcpass.py apply --jobid {jobid}[/dim]"
-        ),
-        title="[bold green]✓[/] 初始化完成",
-        border_style="green",
-    )
-    console.print(panel)
 
 
 @cli.command()
@@ -146,7 +80,6 @@ def info():
         ("论文目录", PAPER_DIR),
         ("论文主文件", paper_main + (" (存在)" if os.path.isfile(paper_main) else " (缺失)")),
         ("Makefile", paper_make + (" (存在)" if os.path.isfile(paper_make) else " (缺失)")),
-        ("aigcpass", AIGCPASS_DIR),
     ]
 
     # 检查 paper/ 下现有软链接
